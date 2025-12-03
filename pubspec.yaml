@@ -1,0 +1,33 @@
+name: rice_cooking_riddle
+description: A simple Flutter app that shows how to cook different rice varieties.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Add other packages here if you want (e.g., provider, google_fonts).
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/basmati.png
+    - assets/images/jasmine.png
+    - assets/images/malagkit.png
+    - assets/images/dinorado.png
+    - assets/images/sinandomeng.png
+    - assets/images/black_rice.png
+    - assets/images/brown_rice.png
+    - assets/images/arborio.png
+    - assets/images/valencia.png
+    - assets/images/wild_rice.png
+    - assets/images/short_grain.png
