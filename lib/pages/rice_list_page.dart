@@ -23,34 +23,22 @@ class _RiceListPageState extends State<RiceListPage> {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-
     int gridCount = width > 900 ? 3 : 2;
 
-    /// ⭐ FIXED HERE: Shorter tiles on phones to avoid overflow
-    double aspectRatio = width > 900 ? 1.25 : 0.78;
+    double aspectRatio = width > 900 ? 0.95 : 0.75;
 
     return Scaffold(
-      backgroundColor: Color(0xFFF7F4EF),
-
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(90),
-        child: AppBar(
-          elevation: 0,
-          backgroundColor: Colors.white,
-          centerTitle: true,
-          flexibleSpace: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                "Rice Cooking Guide",
-                style: TextStyle(
-                  color: Colors.black87,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              SizedBox(height: 14),
-            ],
+      backgroundColor: const Color(0xFFF7F4EF),
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        centerTitle: true,
+        title: const Text(
+          "Rice Cooking Guide",
+          style: TextStyle(
+            color: Colors.black87,
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),
@@ -59,12 +47,12 @@ class _RiceListPageState extends State<RiceListPage> {
         children: [
           // SEARCH BAR
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.greenAccent,
                 borderRadius: BorderRadius.circular(30),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 8,
@@ -74,7 +62,7 @@ class _RiceListPageState extends State<RiceListPage> {
               ),
               child: TextField(
                 onChanged: (value) => setState(() => searchQuery = value),
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   hintText: "Search for a rice variety...",
                   prefixIcon: Icon(Icons.search, color: Colors.green),
                   border: InputBorder.none,
@@ -84,9 +72,7 @@ class _RiceListPageState extends State<RiceListPage> {
             ),
           ),
 
-          SizedBox(height: 10),
-
-          // ⭐ Expanded prevents overflow; adjusted aspect ratio prevents tall tiles
+          // GRID VIEW
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -109,7 +95,7 @@ class _RiceListPageState extends State<RiceListPage> {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// PREMIUM MODERN CARD DESIGN (Updated for Android screen safety)
+// PREMIUM RICE CARD — FIXED WITH RICE NAME
 ////////////////////////////////////////////////////////////////////////////////
 
 class PremiumRiceCard extends StatelessWidget {
@@ -131,82 +117,57 @@ class PremiumRiceCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.green,
+          color: Colors.green.shade700,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
               blurRadius: 12,
-              offset: Offset(0, 6),
+              offset: const Offset(0, 6),
             ),
           ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // IMAGE
             ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-              child: Stack(
-                children: [
-                  /// ⭐ FIXED HERE: Image height reduced (prevents overflow)
-                  AspectRatio(
-                    aspectRatio: 16 / 12, // was 16/10 — too tall
-                    child: Image.asset(
-                      rice.imagePath,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withOpacity(0.45),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  Positioned(
-                    bottom: 10,
-                    left: 12,
-                    right: 12,
-                    child: Text(
-                      rice.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        shadows: [
-                          Shadow(
-                            blurRadius: 4,
-                            color: Colors.black45,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              child: AspectRatio(
+                aspectRatio: 16 / 12,
+                child: Image.asset(
+                  rice.imagePath,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
 
+            // RICE NAME (ADDED BACK)
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+              child: Text(
+                rice.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+
+            // DESCRIPTION
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
               child: Text(
                 rice.description,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 13.8,
-                  color: Colors.black87,
-                  height: 1.30,
+                  fontSize: 16.5,
+                  color: Colors.white.withOpacity(0.85),
+                  height: 1.25,
                 ),
               ),
             ),

@@ -9,8 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  # Add other packages here if you want (e.g., provider, google_fonts).
+  supabase_flutter: ^1.3.1 # ✅ moved to dependencies
 
 dev_dependencies:
   flutter_test:

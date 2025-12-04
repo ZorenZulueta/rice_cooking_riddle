@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'pages/rice_list_page.dart';
 
-void main() => runApp(RiceCookingRiddleApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Supabase
+  await Supabase.initialize(
+    url: 'https://YOUR-PROJECT.supabase.co', // Replace with your real URL
+    anonKey: 'YOUR-ANON-KEY', // Replace with your real anon key
+  );
+
+  runApp(RiceCookingRiddleApp());
+}
 
 class RiceCookingRiddleApp extends StatelessWidget {
   @override
@@ -18,14 +29,10 @@ class RiceCookingRiddleApp extends StatelessWidget {
   }
 }
 
-// ----------------------------
-// Welcome Page
-// ----------------------------
 class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Gradient background
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -66,14 +73,12 @@ class WelcomePage extends StatelessWidget {
                       ],
                     ),
                     child: Icon(
-                      Icons.rice_bowl,
+                      Icons.local_dining, // Your rice bowl icon
                       size: 100,
                       color: Colors.green.shade700,
                     ),
                   ),
                   SizedBox(height: 24),
-
-                  // Greeting text
                   Text(
                     "Welcome to Rice Cooking Riddle",
                     textAlign: TextAlign.center,
@@ -84,7 +89,6 @@ class WelcomePage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 16),
-
                   Text(
                     "Discover and learn how to cook different rice varieties!",
                     textAlign: TextAlign.center,
@@ -94,8 +98,6 @@ class WelcomePage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 32),
-
-                  // Proceed button
                   ElevatedButton.icon(
                     icon: Icon(Icons.arrow_forward),
                     label: Text(
@@ -104,9 +106,10 @@ class WelcomePage extends StatelessWidget {
                           fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 32, vertical: 14),
+                      backgroundColor: Colors.green.shade700,
+                      foregroundColor: Colors.white,
+                      padding:
+                      EdgeInsets.symmetric(horizontal: 32, vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
